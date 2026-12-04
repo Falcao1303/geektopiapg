@@ -1,0 +1,112 @@
+{
+  "evento": {
+    "nome": "5ª edição",
+    "dataTexto": "22 e 23 de agosto de 2026",
+    "cidade": "Ponta Grossa - PR",
+    "horario": "13h",
+    "inicio": "2026-08-22T13:00",
+    "fim": "2026-08-23T22:00",
+    "linkIngresso": "https://uticket.com.br/evento/geektopia-5-edicao/01LQT68BH3OPMU",
+    "banner": "/images/bannersitenovo.jpeg",
+    "bannerPosEvento": "/images/banner-pos-evento.jpg"
+  },
+  "textos": {
+    "titulo": "Uma experiência geek viva, colorida e inesquecível.",
+    "subtitulo": "Cultura pop, cosplay, games, k-pop, comunidade e energia de evento grande em uma identidade visual renovada.",
+    "sobreEvento": "O Geektopia conecta pessoas apaixonadas por cultura pop em uma atmosfera criada por quem vive esse universo. Cada edição cresce em público, estrutura e impacto local.",
+    "sobreOrganizacao": "Conselho de Cultura POP de Ponta Grossa: projeto colaborativo que fortalece artistas, criadores, lojistas e a cena geek dos Campos Gerais.",
+    "posEvento": "Siga a gente no Instagram para saber primeiro a data da próxima edição.",
+    "rodape": "Geektopia 2026 | Feito para a comunidade geek de PG."
+  },
+  "patrocinio": "/images/patrocinio.jpg",
+  "edicoes": [
+    {
+      "titulo": "1ª Edição (2023)",
+      "publico": "330 pessoas",
+      "local": "Teatro CECI",
+      "descricao": "Ingressos esgotados com artist alley, games, k-pop, cosplay e workshops.",
+      "destaques": [],
+      "fotos": [
+        "/images/geektopia1.JPG",
+        "/images/geektopia2.JPG",
+        "/images/geektopia3.JPG"
+      ]
+    },
+    {
+      "titulo": "2ª Edição - Natal Otaku (2023)",
+      "publico": "317 pessoas",
+      "local": "A Pizza Frita",
+      "descricao": "Evento lotado com games, apresentação k-pop, desfile cosplay e lojas.",
+      "destaques": [],
+      "fotos": ["/images/natal1.jpg", "/images/natal2.jpg"]
+    },
+    {
+      "titulo": "3ª Edição (2024)",
+      "publico": "2.500 pessoas",
+      "local": "AABB",
+      "descricao": "Primeiro evento dos Campos Gerais com dubladores nacionais e múltiplas atrações geek.",
+      "destaques": [],
+      "fotos": [
+        "/images/3edicao-1.jpg",
+        "/images/3edicao2.jpg",
+        "/images/3edicao3.jpg",
+        "/images/3edicao4.jpg",
+        "/images/3edicao6.jpg"
+      ]
+    },
+    {
+      "titulo": "Geektopia Halloween (2024)",
+      "publico": "317 pessoas",
+      "local": "Billi's Burguer",
+      "descricao": "Edição temática com card game, k-pop, cosplay e experiências especiais.",
+      "destaques": [],
+      "fotos": ["/images/halloween.jpg", "/images/halloween2.jpg"]
+    },
+    {
+      "titulo": "4ª Edição (2025)",
+      "publico": "2.800 pessoas",
+      "local": "Clube Verde - PG",
+      "descricao": "A maior edição até agora, com convidadas especiais, competições e grande público.",
+      "destaques": [],
+      "fotos": [
+        "/images/4edicao/1.jpg",
+        "/images/4edicao/2.jpg",
+        "/images/4edicao/20250816_143932.jpg",
+        "/images/4edicao/20250816_160635.jpg",
+        "/images/4edicao/20250816_174657.jpg",
+        "/images/4edicao/20250817_162606.jpg"
+      ]
+    },
+    {
+      "titulo": "5ª Edição (2026)",
+      "publico": "2.000 pessoas",
+      "local": "Clube Verde - PG",
+      "descricao": "Concurso cosplay, concurso de Just Dance, rodas de conversa, lojinhas e artist alley.",
+      "destaques": [
+        "Convidados: Fernanda Baronne e Manolo Rey",
+        "Show: cantor The Kira Justice"
+      ],
+      "fotos": [
+        "/images/5edicao/dsc00508.jpg",
+        "/images/5edicao/dsc00670.jpg",
+        "/images/5edicao/dsc02368.jpg",
+        "/images/5edicao/dsc02452.jpg",
+        "/images/5edicao/dsc08068.jpg",
+        "/images/5edicao/dsc08374.jpg",
+        "/images/5edicao/dsc08494.jpg",
+        "/images/5edicao/dsc08710.jpg",
+        "/images/5edicao/dsc09080.jpg",
+        "/images/5edicao/dsc09805.jpg"
+      ]
+    }
+  ],
+  "contato": {
+    "email": "cocpopg.contato@gmail.com",
+    "instagram": "https://www.instagram.com/geektopia_pg/",
+    "redes": [
+      { "nome": "Instagram Geektopia", "link": "https://www.instagram.com/geektopia_pg/" },
+      { "nome": "Instagram CCPOP", "link": "https://www.instagram.com/ccpop.pg/" },
+      { "nome": "TikTok CCPOP", "link": "https://www.tiktok.com/@ccpop.pg" }
+    ]
+  }
+}

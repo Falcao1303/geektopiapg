@@ -49,8 +49,14 @@ O projeto ja esta pronto para deploy com:
 - Build command: `npm run build`
 - Publish directory: `dist`
 
-## Conteudo editavel
+## Conteúdo editável (Pages CMS)
 
-- Dados do evento atual (data, local, link de ingresso): objeto `currentEvent` em `src/App.jsx`. Depois da data de término o site entra sozinho no modo "pós-evento".
-- Edicoes e fotos: array `editions` em `src/App.jsx`. As fotos ficam em `public/images/` (redimensione para ate 1600px e ~300 KB antes de subir).
-- Cores e tipografia: variaveis CSS em `src/styles.css`
+Todo o conteúdo (evento atual, textos, edições, fotos, contato) fica em `src/content/site.json`.
+Ele pode ser editado pelo painel em https://app.pagescms.org, configurado em `.pages.yml`.
+Cada "Salvar" no painel vira um commit, e o Netlify publica sozinho em 1–2 minutos.
+
+- Evento atual: depois da data de término o site entra sozinho no modo "pós-evento"
+  (agradecimento, banner pós-evento e botão do Instagram no lugar do de ingressos).
+- Fotos: enviadas pelo painel vão para `public/images/`. No build, `scripts/optimize-images.mjs`
+  comprime as fotos grandes da cópia publicada (precisa do pacote `sharp`: `npm install -D sharp`).
+- Cores e tipografia: variáveis CSS em `src/styles.css`.

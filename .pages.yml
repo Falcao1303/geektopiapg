@@ -1,0 +1,154 @@
+# Configuração do painel Pages CMS (https://app.pagescms.org)
+# Todo o conteúdo editável do site fica em src/content/site.json.
+
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: site
+    label: Conteúdo do site
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - name: evento
+        label: Evento atual
+        type: object
+        description: Dados da próxima edição (ou da última que aconteceu). Depois da data de término o site entra sozinho no modo "pós-evento".
+        fields:
+          - name: nome
+            label: Nome da edição
+            type: string
+            description: 'Ex.: 6ª edição'
+            required: true
+          - name: dataTexto
+            label: Data por extenso
+            type: string
+            description: 'Como aparece no topo do site. Ex.: 22 e 23 de agosto de 2026'
+            required: true
+          - name: cidade
+            label: Cidade
+            type: string
+          - name: horario
+            label: Horário
+            type: string
+            description: 'Ex.: 12h às 20h'
+          - name: inicio
+            label: Início (contagem regressiva)
+            type: date
+            description: Dia e hora em que o evento começa, no horário de Brasília.
+            required: true
+            options:
+              time: true
+              format: "yyyy-MM-dd'T'HH:mm"
+          - name: fim
+            label: Término
+            type: date
+            description: A partir daqui o site mostra o agradecimento e esconde o botão de ingressos.
+            required: true
+            options:
+              time: true
+              format: "yyyy-MM-dd'T'HH:mm"
+          - name: linkIngresso
+            label: Link de compra de ingressos
+            type: string
+            description: Deixe vazio se as vendas ainda não abriram (o botão leva ao Instagram).
+          - name: banner
+            label: Banner principal
+            type: image
+            description: Imagem do topo antes e durante o evento. Tamanho ideal 1600 × 800.
+            required: true
+          - name: bannerPosEvento
+            label: Banner pós-evento
+            type: image
+            description: Opcional. Versão sem data, mostrada depois do evento.
+
+      - name: textos
+        label: Textos do site
+        type: object
+        fields:
+          - name: titulo
+            label: Título principal
+            type: string
+          - name: subtitulo
+            label: Subtítulo
+            type: text
+          - name: sobreEvento
+            label: Card "O evento"
+            type: text
+          - name: sobreOrganizacao
+            label: Card "Organização"
+            type: text
+          - name: posEvento
+            label: Mensagem pós-evento
+            type: text
+            description: Aparece no lugar da contagem regressiva depois que o evento termina.
+          - name: rodape
+            label: Rodapé
+            type: string
+
+      - name: patrocinio
+        label: Imagem de patrocínio
+        type: image
+
+      - name: edicoes
+        label: Edições anteriores
+        type: object
+        description: A última da lista é a que aparece aberta primeiro no site. Adicione novas edições no final.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{titulo}'
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            description: 'Ex.: 6ª Edição (2027)'
+            required: true
+          - name: publico
+            label: Público
+            type: string
+            description: 'Ex.: 2.000 pessoas'
+          - name: local
+            label: Local
+            type: string
+          - name: descricao
+            label: Descrição
+            type: text
+          - name: destaques
+            label: Destaques extras
+            type: string
+            list: true
+            description: 'Uma linha por destaque. Ex.: Convidados: Fulano e Ciclano'
+          - name: fotos
+            label: Fotos
+            type: image
+            options:
+              multiple: true
+              unique: true
+
+      - name: contato
+        label: Contato e redes
+        type: object
+        fields:
+          - name: email
+            label: E-mail de contato
+            type: string
+          - name: instagram
+            label: Instagram principal
+            type: string
+            description: Link usado nos botões "Novidades no Instagram".
+          - name: redes
+            label: Links de redes sociais
+            type: object
+            list: true
+            fields:
+              - name: nome
+                label: Nome
+                type: string
+              - name: link
+                label: Link
+                type: string
