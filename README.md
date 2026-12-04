@@ -51,6 +51,6 @@ O projeto ja esta pronto para deploy com:
 
 ## Conteudo editavel
 
-- Data do evento: variavel `eventDate` em `src/App.jsx`
-- Edicoes e fotos: array `editions` em `src/App.jsx`
+- Dados do evento atual (data, local, link de ingresso): objeto `currentEvent` em `src/App.jsx`. Depois da data de término o site entra sozinho no modo "pós-evento".
+- Edicoes e fotos: array `editions` em `src/App.jsx`. As fotos ficam em `public/images/` (redimensione para ate 1600px e ~300 KB antes de subir).
 - Cores e tipografia: variaveis CSS em `src/styles.css`

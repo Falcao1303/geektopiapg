@@ -1,12 +1,25 @@
 import { useEffect, useMemo, useState } from "react";
 
-const eventDate = new Date("2026-08-22T13:00:00").getTime();
+// Dados do evento atual: atualize aqui a cada nova edição.
+const currentEvent = {
+  name: "5ª edição",
+  dateLabel: "22 e 23 de agosto de 2026",
+  place: "Ponta Grossa - PR",
+  time: "13h",
+  start: new Date("2026-08-22T13:00:00-03:00").getTime(),
+  end: new Date("2026-08-23T22:00:00-03:00").getTime(),
+  banner: "/images/bannersitenovo.jpeg",
+  bannerAfter: "/images/banner-pos-evento.jpg", // versão sem a data, usada após o evento
+  ticketUrl: "https://uticket.com.br/evento/geektopia-5-edicao/01LQT68BH3OPMU",
+};
+
+const instagramUrl = "https://www.instagram.com/geektopia_pg/";
 
 const editions = [
   {
     id: "edicao1",
-    title: "1a Edicao (2023)",
-    details: ["Publico: 330 pessoas", "Local: Teatro CECI"],
+    title: "1ª Edição (2023)",
+    details: ["Público: 330 pessoas", "Local: Teatro CECI"],
     description:
       "Ingressos esgotados com artist alley, games, k-pop, cosplay e workshops.",
     photos: [
@@ -17,18 +30,18 @@ const editions = [
   },
   {
     id: "edicao2",
-    title: "2a Edicao - Natal Otaku (2023)",
-    details: ["Publico: 317 pessoas", "Local: A Pizza Frita"],
+    title: "2ª Edição - Natal Otaku (2023)",
+    details: ["Público: 317 pessoas", "Local: A Pizza Frita"],
     description:
-      "Evento lotado com games, apresentacao k-pop, desfile cosplay e lojas.",
+      "Evento lotado com games, apresentação k-pop, desfile cosplay e lojas.",
     photos: ["/images/natal1.jpg", "/images/natal2.jpg"],
   },
   {
     id: "edicao3",
-    title: "3a Edicao (2024)",
-    details: ["Publico: 2500 pessoas", "Local: AABB"],
+    title: "3ª Edição (2024)",
+    details: ["Público: 2.500 pessoas", "Local: AABB"],
     description:
-      "Primeiro evento dos Campos Gerais com dubladores nacionais e multiplas atracoes geek.",
+      "Primeiro evento dos Campos Gerais com dubladores nacionais e múltiplas atrações geek.",
     photos: [
       "/images/3edicao-1.jpg",
       "/images/3edicao2.jpg",
@@ -40,17 +53,17 @@ const editions = [
   {
     id: "halloween",
     title: "Geektopia Halloween (2024)",
-    details: ["Publico: 317 pessoas", "Local: Billi's Burguer"],
+    details: ["Público: 317 pessoas", "Local: Billi's Burguer"],
     description:
-      "Edicao tematica com card game, k-pop, cosplay e experiencias especiais.",
+      "Edição temática com card game, k-pop, cosplay e experiências especiais.",
     photos: ["/images/halloween.jpg", "/images/halloween2.jpg"],
   },
   {
     id: "edicao4",
-    title: "4a Edicao (2025)",
-    details: ["Publico: 2800 pessoas", "Local: Clube Verde - PG"],
+    title: "4ª Edição (2025)",
+    details: ["Público: 2.800 pessoas", "Local: Clube Verde - PG"],
     description:
-      "A maior edicao ate agora, com convidadas especiais, competicoes e grande publico.",
+      "A maior edição até agora, com convidadas especiais, competições e grande público.",
     photos: [
       "/images/4edicao/1.jpg",
       "/images/4edicao/2.jpg",
@@ -60,21 +73,45 @@ const editions = [
       "/images/4edicao/20250817_162606.jpg",
     ],
   },
+  {
+    id: "edicao5",
+    title: "5ª Edição (2026)",
+    details: [
+      "Público: 2.000 pessoas",
+      "Local: Clube Verde - PG",
+      "Convidados: Fernanda Baronne e Manolo Rey",
+      "Show: cantor The Kira Justice",
+    ],
+    description:
+      "Concurso cosplay, concurso de Just Dance, rodas de conversa, lojinhas e artist alley.",
+    photos: [
+      "/images/5edicao/dsc00508.jpg",
+      "/images/5edicao/dsc00670.jpg",
+      "/images/5edicao/dsc02368.jpg",
+      "/images/5edicao/dsc02452.jpg",
+      "/images/5edicao/dsc08068.jpg",
+      "/images/5edicao/dsc08374.jpg",
+      "/images/5edicao/dsc08494.jpg",
+      "/images/5edicao/dsc08710.jpg",
+      "/images/5edicao/dsc09080.jpg",
+      "/images/5edicao/dsc09805.jpg",
+    ],
+  },
 ];
 
 const navItems = [
-  ["home", "Inicio"],
+  ["home", "Início"],
   ["sobre", "Sobre"],
-  ["edicoes", "Edicoes"],
+  ["edicoes", "Edições"],
   ["contato", "Contato"],
 ];
 
 function getCountdown() {
   const now = Date.now();
-  const distance = eventDate - now;
+  const distance = currentEvent.start - now;
 
   if (distance <= 0) {
-    return { ended: true, days: "00", hours: "00", minutes: "00", seconds: "00" };
+    return { started: true, ended: now >= currentEvent.end, days: "00", hours: "00", minutes: "00", seconds: "00" };
   }
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -83,6 +120,7 @@ function getCountdown() {
   const seconds = Math.floor((distance / 1000) % 60);
 
   return {
+    started: false,
     ended: false,
     days: String(days).padStart(2, "0"),
     hours: String(hours).padStart(2, "0"),
@@ -93,7 +131,7 @@ function getCountdown() {
 
 export default function App() {
   const [countdown, setCountdown] = useState(getCountdown);
-  const [activeEdition, setActiveEdition] = useState(editions[0].id);
+  const [activeEdition, setActiveEdition] = useState(editions[editions.length - 1].id);
   const [activePhoto, setActivePhoto] = useState("");
 
   useEffect(() => {
@@ -143,44 +181,65 @@ export default function App() {
         </nav>
 
         <section className="hero-content container">
-          <p className="tag">22 e 23 de Agosto de 2026 | Ponta Grossa - PR | 13h</p>
-          <h1>Uma experiencia geek viva, colorida e inesquecivel.</h1>
+          <p className="tag">
+            {countdown.ended
+              ? `A ${currentEvent.name} aconteceu em ${currentEvent.dateLabel}. A próxima vem aí!`
+              : `${currentEvent.dateLabel} | ${currentEvent.place} | ${currentEvent.time}`}
+          </p>
+          <h1>Uma experiência geek viva, colorida e inesquecível.</h1>
           <p className="subtitle">
             Cultura pop, cosplay, games, k-pop, comunidade e energia de evento grande em uma
             identidade visual renovada.
           </p>
           <div className="hero-actions">
             <a
-              href="https://uticket.com.br/evento/geektopia-5-edicao/01LQT68BH3OPMU"
+              href={countdown.ended ? instagramUrl : currentEvent.ticketUrl}
               target="_blank"
               rel="noreferrer"
               className="btn primary"
             >
-              Comprar ingressos
+              {countdown.ended ? "Novidades no Instagram" : "Comprar ingressos"}
             </a>
             <button type="button" className="btn ghost" onClick={() => goTo("edicoes")}>
-              Ver edicoes
+              Ver edições
             </button>
           </div>
         </section>
 
         <section className="hero-banner container">
-          <img src="/images/bannersitenovo.jpeg" alt="Banner Geektopia" />
+          <img
+            src={countdown.ended ? currentEvent.bannerAfter : currentEvent.banner}
+            alt={`Banner da ${currentEvent.name} do Geektopia`}
+          />
         </section>
       </header>
 
       <main>
         <section className="countdown container">
-          <h2>Contagem regressiva</h2>
           {countdown.ended ? (
-            <p className="countdown-ended">Obrigado por viver a Geektopia com a gente.</p>
+            <>
+              <h2>Obrigado por viver a Geektopia!</h2>
+              <p className="countdown-ended">
+                A {currentEvent.name} foi incrível. Siga{" "}
+                <a href={instagramUrl} target="_blank" rel="noreferrer">@geektopia_pg</a> para
+                saber primeiro a data da próxima edição.
+              </p>
+            </>
+          ) : countdown.started ? (
+            <>
+              <h2>É hoje!</h2>
+              <p className="countdown-ended">A Geektopia está acontecendo agora. Vem com a gente!</p>
+            </>
           ) : (
+            <>
+            <h2>Contagem regressiva</h2>
             <div className="clock-grid">
               <div><strong>{countdown.days}</strong><span>Dias</span></div>
               <div><strong>{countdown.hours}</strong><span>Horas</span></div>
               <div><strong>{countdown.minutes}</strong><span>Min</span></div>
               <div><strong>{countdown.seconds}</strong><span>Seg</span></div>
             </div>
+            </>
           )}
         </section>
 
@@ -189,11 +248,11 @@ export default function App() {
             <h3>O evento</h3>
             <p>
               O Geektopia conecta pessoas apaixonadas por cultura pop em uma atmosfera criada por
-              quem vive esse universo. Cada edicao cresce em publico, estrutura e impacto local.
+              quem vive esse universo. Cada edição cresce em público, estrutura e impacto local.
             </p>
           </article>
           <article className="card">
-            <h3>Organizacao</h3>
+            <h3>Organização</h3>
             <p>
               Conselho de Cultura POP de Ponta Grossa: projeto colaborativo que fortalece artistas,
               criadores, lojistas e a cena geek dos Campos Gerais.
@@ -201,8 +260,8 @@ export default function App() {
             <img src="/images/logo_ccpop.png" alt="Logo Conselho de Cultura POP" className="logo" />
           </article>
           <article className="card sponsors">
-            <h3>Patrocinio</h3>
-            <img src="/images/patrocinio.png" alt="Patrocinadores Geektopia" />
+            <h3>Patrocínio</h3>
+            <img src="/images/patrocinio.jpg" alt="Patrocinadores Geektopia" />
           </article>
         </section>
 
@@ -233,9 +292,14 @@ export default function App() {
             </div>
 
             <div className="edition-gallery">
-              {edition.photos.map((photo) => (
-                <button key={photo} type="button" onClick={() => setActivePhoto(photo)}>
-                  <img src={photo} alt={edition.title} loading="lazy" />
+              {edition.photos.map((photo, index) => (
+                <button
+                  key={photo}
+                  type="button"
+                  onClick={() => setActivePhoto(photo)}
+                  aria-label={`Ampliar foto ${index + 1} de ${edition.title}`}
+                >
+                  <img src={photo} alt={`${edition.title} - foto ${index + 1}`} loading="lazy" />
                 </button>
               ))}
             </div>
@@ -245,7 +309,7 @@ export default function App() {
         <section className="contact container" id="contato">
           <div className="card">
             <h2>Contato</h2>
-            <p>Tem proposta, parceria ou duvida? Fala com o time.</p>
+            <p>Tem proposta, parceria ou dúvida? Fala com o time.</p>
             <form action="https://formspree.io/f/xvoevzyr" method="POST">
               <label>
                 Nome
@@ -265,7 +329,7 @@ export default function App() {
 
           <div className="card social">
             <h3>Redes</h3>
-            <a href="https://www.instagram.com/geektopia_pg/" target="_blank" rel="noreferrer">
+            <a href={instagramUrl} target="_blank" rel="noreferrer">
               Instagram Geektopia
             </a>
             <a href="https://www.instagram.com/ccpop.pg/" target="_blank" rel="noreferrer">

@@ -226,6 +226,17 @@ h1 {
   padding: 1.2rem;
 }
 
+.countdown-ended {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.countdown-ended a {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
 .clock-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
